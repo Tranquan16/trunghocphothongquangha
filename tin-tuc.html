@@ -6,7 +6,6 @@
     <meta name="description" content="Tin tức và hoạt động mới nhất từ Trường THPT Quang Hà.">
     <title>Tin tức - Trường THPT Quang Hà</title>
     <link rel="stylesheet" href="main.css">
-    <script src="main.js" defer></script>
 </head>
 <body>
     <header class="site-header">
@@ -20,27 +19,55 @@
                 <a href="tin-tuc.html" aria-current="page">Tin tức</a>
                 <a href="van-ban.html">Công văn &amp; quy định</a>
                 <a href="tra-cuu.html">Tra cứu điểm</a>
-                <a href="su-kien.html">Sự kiện</a>
+                <a href="lien-he.html">Liên hệ</a>
             </nav>
         </div>
     </header>
     <main>
         <section class="page-hero">
             <div class="container">
-                <p class="eyebrow">Tải trực tiếp từ website nhà trường</p>
+                <p class="eyebrow">Tin tức từ website nhà trường</p>
                 <h1>Tin tức mới nhất</h1>
-                <p>Các tin được lấy từ website chính thức. Chọn tiêu đề để đọc nội dung bài viết.</p>
+                <p>Mở trực tiếp các mục tin mới trên website chính thức của trường.</p>
             </div>
         </section>
         <section class="updates section">
             <div class="container">
-                <p id="news-status" class="news-status" role="status" aria-live="polite">Đang tải tin mới nhất...</p>
-                <div class="news-grid" id="news-list"></div>
-                <nav class="news-pagination" id="news-pagination" aria-label="Phân trang tin tức" hidden>
-                    <button class="button button-dark" id="news-previous" type="button">← Tin trước</button>
-                    <span id="news-page-status" aria-live="polite"></span>
-                    <button class="button button-dark" id="news-next" type="button">Tin tiếp →</button>
-                </nav>
+                <div class="section-heading">
+                    <div><p class="eyebrow">Bài viết nhà trường đăng</p><h2>Tin trên cổng thông tin</h2></div>
+                </div>
+                <div class="news-grid">
+                    <article class="news-card event-card">
+                        <img class="news-image" src="images/su-kien-40-nam.png" alt="Các thế hệ thầy cô và cựu học sinh tại lễ kỷ niệm 40 năm thành lập trường THPT Quang Hà">
+                        <p class="card-label">Sự kiện · 17/11/2026</p>
+                        <h3>Sự kiện 40 năm thành lập trường</h3>
+                        <p class="news-summary">CẢM XÚC NGÀY TRỞ VỀ: bài viết của cựu giáo viên Dương Khánh Toàn về những kỷ niệm và tình cảm trong lễ kỷ niệm 40 năm thành lập trường THPT Quang Hà.</p>
+                        <a class="button button-dark event-detail-link" href="cam-xuc-ngay-tro-ve.html">Chi tiết <span aria-hidden="true">→</span></a>
+                    </article>
+                </div>
+                <div class="section-heading official-heading">
+                    <div><p class="eyebrow">Nguồn chính thức</p><h2>Tin tức trên website trường</h2></div>
+                </div>
+                <div class="news-grid">
+                    <article class="news-card">
+                        <p class="card-label">Tin tức nhà trường</p>
+                        <h3><a class="news-title-button" href="https://thptquangha.phutho.edu.vn/tin-tuc-su-kien/" target="_blank" rel="noopener noreferrer">Xem tin tức và sự kiện mới nhất</a></h3>
+                        <p class="news-summary">Cập nhật thông báo, hoạt động giảng dạy và các sự kiện do nhà trường công bố.</p>
+                        <a class="text-link" href="https://thptquangha.phutho.edu.vn/tin-tuc-su-kien/" target="_blank" rel="noopener noreferrer">Mở website trường <span aria-hidden="true">→</span></a>
+                    </article>
+                    <article class="news-card">
+                        <p class="card-label">Thông báo</p>
+                        <h3><a class="news-title-button" href="https://thptquangha.phutho.edu.vn/thong-bao/" target="_blank" rel="noopener noreferrer">Thông báo và hướng dẫn</a></h3>
+                        <p class="news-summary">Theo dõi thông báo, hướng dẫn và các mốc thời gian quan trọng dành cho học sinh và phụ huynh.</p>
+                        <a class="text-link" href="https://thptquangha.phutho.edu.vn/thong-bao/" target="_blank" rel="noopener noreferrer">Xem thông báo <span aria-hidden="true">→</span></a>
+                    </article>
+                    <article class="news-card">
+                        <p class="card-label">Hoạt động</p>
+                        <h3><a class="news-title-button" href="https://thptquangha.phutho.edu.vn/" target="_blank" rel="noopener noreferrer">Hoạt động của nhà trường</a></h3>
+                        <p class="news-summary">Xem hình ảnh, bài viết và nội dung hoạt động mới được đăng trên cổng thông tin chính thức.</p>
+                        <a class="text-link" href="https://thptquangha.phutho.edu.vn/" target="_blank" rel="noopener noreferrer">Truy cập trang chủ <span aria-hidden="true">→</span></a>
+                    </article>
+                </div>
             </div>
         </section>
     </main>
@@ -50,13 +77,5 @@
             <a href="index.html">← Về trang chủ</a>
         </div>
     </footer>
-    <dialog class="news-dialog" id="news-dialog" aria-labelledby="news-dialog-title">
-        <div class="news-dialog-panel">
-            <button class="dialog-close" id="news-dialog-close" type="button" aria-label="Đóng bài viết">×</button>
-            <p class="card-label" id="news-dialog-date"></p>
-            <h2 id="news-dialog-title"></h2>
-            <div class="news-detail" id="news-dialog-content"></div>
-        </div>
-    </dialog>
 </body>
 </html>
