@@ -41,7 +41,7 @@ a {
 
 .site-header {
     position: relative;
-    z-index: 1;
+    z-index: 10;
     background: var(--white);
 }
 
@@ -122,6 +122,29 @@ a {
 .main-nav a:hover,
 .main-nav a:focus-visible {
     color: var(--blue);
+}
+
+.nav-menu {
+    flex: 1;
+    min-width: 0;
+}
+
+.nav-toggle {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    clip-path: inset(50%);
+}
+
+.nav-toggle-button {
+    display: none;
+}
+
+.nav-menu > .main-nav {
+    display: flex;
 }
 
 .nav-account-name,
@@ -989,21 +1012,78 @@ a.service-card:hover {
 
     .header-inner {
         min-height: unset;
-        flex-direction: column;
-        align-items: flex-start;
+        flex-direction: row;
+        align-items: center;
         gap: 14px;
         padding-top: 16px;
         padding-bottom: 16px;
     }
 
-    .main-nav {
-        width: 100%;
-        justify-content: flex-start;
-        gap: 10px 22px;
+    .nav-menu {
+        position: relative;
+        flex: 0 0 auto;
+    }
+
+    .nav-toggle-button {
+        display: flex;
+        width: 44px;
+        height: 44px;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 5px;
+        border: 1px solid #dbe5ed;
+        border-radius: 6px;
+        background: var(--white);
+        cursor: pointer;
+    }
+
+    .nav-toggle-button span {
+        width: 20px;
+        height: 2px;
+        border-radius: 2px;
+        background: var(--navy);
+    }
+
+    .nav-toggle:checked + .nav-toggle-button {
+        border-color: var(--blue);
+    }
+
+    .nav-toggle:focus-visible + .nav-toggle-button {
+        outline: 3px solid var(--gold);
+        outline-offset: 3px;
+    }
+
+    .nav-menu > .main-nav {
+        position: absolute;
+        top: calc(100% + 12px);
+        right: 0;
+        z-index: 2;
+        display: none;
+        width: min(280px, calc(100vw - 32px));
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0;
+        padding: 8px;
+        border: 1px solid #e5edf3;
+        border-radius: 8px;
+        background: var(--white);
+        box-shadow: 0 12px 30px rgb(16 43 78 / 16%);
+    }
+
+    .nav-toggle:checked ~ .main-nav {
+        display: flex;
     }
 
     .main-nav a {
-        font-size: 13px;
+        padding: 10px 12px;
+        border-radius: 4px;
+        font-size: 14px;
+    }
+
+    .main-nav a:hover,
+    .main-nav a:focus-visible {
+        background: var(--paper);
     }
 
     .hero {
@@ -1094,10 +1174,6 @@ a.service-card:hover {
 @media (max-width: 420px) {
     .container {
         width: calc(100% - 32px);
-    }
-
-    .main-nav {
-        gap: 8px 16px;
     }
 
     .brand-name strong {
